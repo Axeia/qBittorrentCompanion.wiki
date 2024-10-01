@@ -1,5 +1,5 @@
 Currently I'm working on the contextmenu that pops up when you right click a torrent. 
-I'd say more than halfway done at the moment, a lot is working but a lot is missing still. 
+Most of its working although not thoroughly tested, tracker editting is yet to be added but renaming should be feature complete now.
 
 I don't think there will be another release until all the functionality in the menu is implemented, so if you want the latest version you'll have to build it yourself. After that I'm not sure if I'll tackle the RSS features I have in mind or if I'll add other context menus where relevant first.
 
