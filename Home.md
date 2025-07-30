@@ -1,6 +1,6 @@
 The big update that was promised finally got released, the UI overhaul looks great although ideally it would be similar to Windows on Linux but that'll be for another day. Complications with window decorations.
 
-Since the previous release the following has been added:
+Since this release the following has been added to the code:
 * Network issue resilience rather than things crashing and not retrying when a network problem is encountered it will be attempted again.
   * All network calls are now routed through QBittorrentService rather than the qbittorrent-net-client library directly
 * Network log added
