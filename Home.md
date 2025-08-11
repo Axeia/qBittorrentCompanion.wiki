@@ -14,8 +14,10 @@ Since the previous 'release' the following changes have been made:
   * Requests for information about a previously selected torrent now properly come to a halt
   * "All" option for tags filtering has been restored
   * Status bar displays/updates some general stats again
+  * Files should now launch under Linux
 * **Tweaks**
   * Status bar slightly increased in size to give the icons on it some space free space around them
 * **Code changes**
   * Dozens of Resharper 'warnings' have been resolved (not exhaustive, a lot remain)
   * Roslyn code analyzer adds the needed code for notifying the UI of changes through the use of `[PropertyChanged]` and `[AutoProxyPropertyChanged]` attributes (reduced code base by thousands of lines)
+  * Switched launching files from "PlatformAgnosticLauncher" to Avalonia's own cross platform code
