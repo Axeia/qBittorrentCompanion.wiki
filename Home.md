@@ -15,10 +15,13 @@ Since the previous 'release' the following changes have been made:
   * "All" option for tags filtering has been restored
   * Status bar displays/updates general stats again
   * Files should now launch under Linux
+  * Search controls now properly update to reflect the search ended if the API signaled that to be the case
 * **Tweaks**
   * Status bar slightly increased in size to give the icons on it some space free space around them
   * Torrent Details (the tabs with information about the selected torrent) are now hidden when no torrent is selected
   * Transfers tab now displays the amount of filtered torrents and torrents
+  * Search (on the search tab) automatically disables and displays a useful message if there's no search plugins installed
+    * Some minor visual changes were made as well
 * **Code changes**
   * Dozens of Resharper 'warnings' have been resolved (not exhaustive, a lot remain)
   * Roslyn code analyzer adds the needed code for notifying the UI of changes through the use of `[PropertyChanged]` and `[AutoProxyPropertyChanged]` attributes (reduced code base by thousands of lines)
