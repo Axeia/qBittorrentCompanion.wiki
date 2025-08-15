@@ -26,3 +26,5 @@ Since the previous 'release' the following changes have been made:
   * Dozens of Resharper 'warnings' have been resolved (not exhaustive, a lot remain)
   * Roslyn code analyzer adds the needed code for notifying the UI of changes through the use of `[PropertyChanged]` and `[AutoProxyPropertyChanged]` attributes (reduced code base by thousands of lines)
   * Switched launching files from QBC's own "PlatformAgnosticLauncher" to Avalonia's cross platform code (no need to reinvent the wheel)
+  * Resolved unresolved binding warnings
+    * Debugging output should be a lot easier to read now
