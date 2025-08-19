@@ -31,3 +31,4 @@ Since the previous 'release' the following changes have been made:
     * Debugging output should be a lot easier to read now
   * Plugin system overhauled, plugins now fully separated from the UI and should be easier to develop
     * Rather confusing class nesting now resolved by moving relative properties one class up
+  * Properly utilizes rid returned by qBittorrent rather than keeping track of it independently 
