@@ -1,6 +1,6 @@
 The big update that was promised finally got released, the UI overhaul looks great although ideally it would be similar to Windows on Linux but that'll be for another day. I suspect Linux testing will be complicated due to different window managers being used.
 
-The next release focuses on cleaning up the code base, adding logging, network request hardening along with some minor bug fixing / tweaks. This will be a bit of a stealthy update. Bugs you might not have noticed where there fixed, features that just make things more smooth or are hidden by default.
+The next release focuses on cleaning up the code base, adding logging, network request hardening along with some minor bug fixing / tweaks. This will be a bit of a stealthy update. Bugs you might not have noticed where there are fixed. Some minor features help things smooth over are added and some things that are hidden by default (can be enabled in the settings).
 
 Since the previous 'release' the following changes have been made:
 * **New**
@@ -16,6 +16,7 @@ Since the previous 'release' the following changes have been made:
   * Status bar displays/updates general stats again
   * Files should now launch under Linux
   * Search controls now properly update to reflect the search ended if the API signaled that to be the case
+  * Right clicking a torrent to create a rule now actually functional
 * **Tweaks**
   * Status bar slightly increased in size to give the icons on it some space free space around them
   * Torrent Details (the tabs with information about the selected torrent) are now hidden when no torrent is selected
@@ -28,3 +29,5 @@ Since the previous 'release' the following changes have been made:
   * Switched launching files from QBC's own "PlatformAgnosticLauncher" to Avalonia's cross platform code (no need to reinvent the wheel)
   * Resolved unresolved binding warnings
     * Debugging output should be a lot easier to read now
+  * Plugin system overhauled, plugins now fully separated from the UI and should be easier to develop
+    * Rather confusing class nesting now resolved by moving relative properties one class up
