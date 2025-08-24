@@ -1,3 +1,3 @@
-The next update in the works will introduce local searches which should be a lot faster - using the same plugin system as qBittorrent itself but by running it locally the results should come in significantly faster.
+The next update in the works will introduce local searches which are a lot faster. Full compatibility with qBittorrent search plugins is the aim (no need to reinvent the wheel). I don't think qBittorrents offer a way to 'download' plugins through the WebUI so I'll either have to ship qBittorrent Companion with it, implement some kind of installer or give instructions on where to place the required file(s).
 
-Do note that if your remote machine is in a zone were torrents comply with the laws there but the device running qBittorrent Companion is in a zone where that is not the case - you might get in trouble.
+An important side note: If your remote machine and local device are in different regions I don't know how it works with laws/regulations restricting torrent use.
