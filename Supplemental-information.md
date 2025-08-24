@@ -1,8 +1,8 @@
 I'll try to explain why certain things were done the way they are.
 
 <dl>
-<dt>qbittorrent-net-client and ViewModels</dt>
-<dd>Differences between qbittorrent-net-client and the WebUI are because in the very first versions I hadn't discovered qbittorrent-net-client yet. I had written my own wrapper to access the Web API - some of the naming from it carried over to the current ViewModels</dd>
+<dt>qbittorrent-net-client and ViewModel naming differences</dt>
+<dd>Differences between qbittorrent-net-client and the viewmodel code are due to me initially having overlooked qbittorrent-net-client. I had written my own wrapper to access the Web API - some of the naming from it carried over to the current ViewModels</dd>
 
 <dt>Why are RSS rule plugins written in C# but search plugins in python?</dt>
 <dd>The Search plugins reuse qBittorrent's own plugins and system (Python must've been chosen for ease of use and its ability to integrate with other languages easily).
