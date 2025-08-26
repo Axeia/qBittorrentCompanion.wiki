@@ -3,11 +3,11 @@ The next update in the works will introduce local searches which are a lot faste
 Future patch notes.
 
 **New**
-* Added an option to use local searches, not proxying the search through qBittorrent greatly speeds it up.
+* Added an option to use local searches, not proxying the search through qBittorrent greatly speeds it up
   * The same plugins as qBittorrent itself uses are used so you need to have python 3 installed for it to work
   * If you use the local search feature please be aware it runs on your own device (not on the host), so if accessing torrent sites is illegal where you reside do not use this feature
 
-**Bugs**
+**Bug fixes**
 * Resolved issue (#3) that caused my own environmental settings to show up in debug info
 * No longer crashes when no tags are set in qbittorrent (#3)
 
