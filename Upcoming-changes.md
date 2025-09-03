@@ -47,5 +47,5 @@ Future patch notes.
 
 ## Other
 Previously all of QBC was MIT licensed, the exception to this from now on is that everything inside the `nova3` folder is GPLv3 licensed.
-The folder contains code straight from qBittorrent's search plugin implementation. Code interacting with it in QBC has been developed independently as to avoid being a derivative work (to avoid cross licensing issues).
+The folder contains code straight from qBittorrent's search plugin implementation. Code interacting with it in QBC has been developed independently as to avoid being considered a derivative work (avoids licensing issues).
 
