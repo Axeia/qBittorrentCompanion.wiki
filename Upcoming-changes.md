@@ -44,6 +44,7 @@ Future patch notes.
 * `RemoteSearchPluginViewModel` was kept as is, but `LocalSearchPluginViewModel` now enherits from it
 * `SearchPluginService` was renamed to `RemoteSearchPluginService` and `LocalSearchPluginService` was created (these two however share so little functionality that there is no inheritance)
 * More documentation added in the form of comments
+* Removed `NullToBoolConverter`, Avalonia's own ObjectConverter.IsNotNull does the same thing
 
 ## Other
 Previously all of QBC was MIT licensed, the exception to this from now on is that everything inside the `nova3` folder is GPLv3 licensed.
