@@ -11,7 +11,7 @@ Future patch notes.
   * Providing a list of installed plugins and an option to delete them
     * This list is automatically kept to date, as soon as a plugin is placed in the folder it will show up
   * "Purge" option to delete .py files that weren't recognized as plugins
-  * An 'installer' that lists the plugins from [qBittorrent's github wiki](https://github.com/qbittorrent/search-plugins/wiki/Unofficial-search-plugins) that will download them straight into the right folder with the click of a button
+  * 'installer' that lists the plugins from [qBittorrent's github wiki](https://github.com/qbittorrent/search-plugins/wiki/Unofficial-search-plugins) that will download them straight into the right folder with the click of a button
 * All changes to ConfigApp file are now logged
 
 >[!NOTE]
@@ -23,6 +23,7 @@ Future patch notes.
 ## Bug fixes
 * Resolved issue (#3) that caused my own environmental settings to show up in debug info
 * No longer crashes when no tags are set in qbittorrent (#3)
+* Progress indicator on the tab no longer shows up randomly
 
 ## Tweaks
 * RSS rule plugin tab and bar now are now consistent in appearance between all tabs
