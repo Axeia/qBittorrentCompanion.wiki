@@ -1,6 +1,11 @@
-The next update in the works will introduce local searches which are a lot faster. Full compatibility with qBittorrent search plugins is the aim (no need to reinvent the wheel). I don't think qBittorrents offer a way to 'download' plugins through the WebUI so I'll either have to ship qBittorrent Companion with it, implement some kind of installer or give instructions on where to place the required file(s).
+I use this page to prepare the patch notes to accompany the next release. 
 
-Future patch notes.
+Features listed here are likely to be (possibly partially) finished if you were to compile the source yourself but aren't part of the latest release just yet.
+
+# New version
+The next update in the works will introduce the option to use local searches. Remote searching (proxied through qBittorrent itself) will remain available and will remain the default option. 
+
+To avoid reinventing the wheel qBittorrent Companion utilizes the exact same plugins as qBittorent itself. Any plugins you're familiar with should work locally as well. In fact, literally copying the .py file from the host plugin folder to the local plugin folder would make it available locally. However, there's an even easier way - the local plugin manager lists dozens of plugins that can be installed with a single click (the list is automatically fetched from the qBittorrent GitHub wiki).
 
 ## New
 * Local search feature (python 3 must be installed for it to work)
