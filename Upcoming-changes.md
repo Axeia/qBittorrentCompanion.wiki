@@ -12,6 +12,7 @@ Future patch notes.
     * This list is automatically kept to date, as soon as a plugin is placed in the folder it will show up
   * "Purge" option to delete .py files that weren't recognized as plugins
   * An 'installer' that lists the plugins from [qBittorrent's github wiki](https://github.com/qbittorrent/search-plugins/wiki/Unofficial-search-plugins) that will download them straight into the right folder with the click of a button
+* All changes to ConfigApp file are now logged
 
 >[!NOTE]
 > Due to local searches running on your QBC device rather than the host please keep any legal implications that might involve in mind (if the devices are in different regions)
