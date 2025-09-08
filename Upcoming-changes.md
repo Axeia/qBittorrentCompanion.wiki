@@ -3,21 +3,29 @@ I use this page to prepare the patch notes to accompany the next release.
 Features listed here are likely to be (possibly partially) finished if you were to compile the source yourself but aren't part of the latest release just yet.
 
 # New version
-The next update in the works will introduce the option to use local searches. Remote searching (proxied through qBittorrent itself) will remain available and will remain the default option. 
+This update as the main change introduces local searches. Remote searching (proxied through qBittorrent itself) will remain available and will remain the default option. 
 
-To avoid reinventing the wheel qBittorrent Companion utilizes the exact same plugins as qBittorent itself. Any plugins you're familiar with should work locally as well. In fact, literally copying the .py file from the host plugin folder to the local plugin folder would make it available locally. However, there's an even easier way - the local plugin manager lists dozens of plugins that can be installed with a single click (the list is automatically fetched from the qBittorrent GitHub wiki).
+However if you'd like to speed things up a bit there's now an option to install the very same search plugins locally. qBittorrent doesn't need to sit in the middle anymore to handle the search and as a result slow things down. I've included a diagram at the end of this post that might help clarify it (or lead to further confusion).
+But basically everything went like this `QBC search > qBittorrent > torrent site > [qBittorrent > QBC]` with the bit between brackets happening every 2 seconds until there was no more search results to give.
+
+The plugins are the same ones as qBittorrent uses and I've decided to raise the bar and added a Search Plugin Manager. You don't have to drop .py files inside a folder (although you can if you want to). The search window has a button that opens the Search Plugin Manager window, from within this window a list of plugins (courtesy of [qBittorrents wiki](https://github.com/qbittorrent/search-plugins/wiki/Unofficial-search-plugins)) is displayed that you can install with a single click.
 
 ## New
 * Local search feature (python 3 must be installed for it to work)
-* Local search plugin manager window
+* **Local search plugin manager window**
 <br/>QBC uses the same plugins as qBittorrent itself, the same method of copy pasting them into the `nova3/engines/` folder can be used
   <br/>**Search plugin manager features:**
   * Button to open plugins folder 
-  * Providing a list of installed plugins and an option to delete them
-    * This list is automatically kept to date, as soon as a plugin is placed in the folder it will show up
+  * Lists installed plugins and option to enable or delete them
+    * This list is automatically updated upon changes in the plugin folder (you paste a plugin there, it will show up immediately)
   * "Purge" option to delete .py files that weren't recognized as plugins
   * 'installer' that lists the plugins from [qBittorrent's github wiki](https://github.com/qbittorrent/search-plugins/wiki/Unofficial-search-plugins) that will download them straight into the right folder with the click of a button
-* All changes to ConfigApp file are now logged
+  * Option to manually add a URL targetting .py search plugin file (will download it and place it in the right folder)
+* **Remote search plugin manager window**
+  * All features that were added for local search plugins were added for remote plugins as well wherever possible. The same single click installer, linking to a .py url etc. 
+* **Improved Debugging**
+  * To aid in debugging if QBC crashes it should now create a .txt file with the reason in /Logs/
+  * All changes to `ConfigApp.json` file are now logged in the in-app log panel added in the last update
 
 >[!NOTE]
 > Due to local searches running on your QBC device rather than the host please keep any legal implications that might involve in mind (if the devices are in different regions)
@@ -36,9 +44,12 @@ To avoid reinventing the wheel qBittorrent Companion utilizes the exact same plu
   * Allows the Search Tab to change its icon depending on mode it is set to
   * Makes them a bit wider which is better for accessibility
 * **Search**
-  * **Plugin manager** 
+  * **Search plugin manager** 
     * Button to open it now has the number of installed plugins next to the icon
-  * Removed filter icon from filters header (the icon in the same window being a button once but not the other time was inconsistent and confusing)
+    * Brought up to with the local search plugin manager, meaning it now has the same layout with a secondary column to one-click install plugins
+    * Warnings can now be (permanently) dismissed
+  * Filter icon now reflects search mode
+  * Vastly improved information messages
   * New informative message when no plugins are installed
 * **RSS Feeds**
   * Merged RSS Feeds article details/description into a single tab 
@@ -48,6 +59,8 @@ To avoid reinventing the wheel qBittorrent Companion utilizes the exact same plu
 * To facilitate both remote and local searches `SearchPluginsViewModel` is now `SearchPluginsViewModelBase` with the descendants `LocalSearchPluginsViewModel` and `RemoteSearchPluginsViewModel`
 * `RemoteSearchPluginViewModel` was kept as is, but `LocalSearchPluginViewModel` now enherits from it
 * `SearchPluginService` was renamed to `RemoteSearchPluginService` and `LocalSearchPluginService` was created (these two however share so little functionality that there is no inheritance)
+* The remote and local search plugin windows are now longer very distinct xaml files.
+  * They're very simple containers now that host SearchPluginControl.xaml which intelligently (depending on viewmodel) changes a few controls but mostly reuses the same layout/code for both windows
 * More documentation added in the form of comments
 * Removed `NullToBoolConverter`, Avalonia's own ObjectConverter.IsNotNull does the same thing
 
@@ -55,3 +68,37 @@ To avoid reinventing the wheel qBittorrent Companion utilizes the exact same plu
 Previously all of QBC was MIT licensed, the exception to this from now on is that everything inside the `nova3` folder is GPLv3 licensed.
 The folder contains code straight from qBittorrent's search plugin implementation. Code interacting with it in QBC has been developed independently as to avoid being considered a derivative work (avoids licensing issues).
 
+## Diagram 
+```mermaid
+sequenceDiagram
+    participant QBC as QBC
+    participant QB as qBittorrent
+    participant Site as Torrent Site
+
+    %% First flow: qBittorrent-mediated search
+    Note over QBC,Site: Remote Search Plugin
+
+    QBC->>QB: Search for "this"
+    QB->>+Site: Request "this" results
+
+    loop While more pages
+        Site-->>-QB: Return next page
+    end
+    Site->>QB: Last page
+
+    loop Every 2 seconds
+        QBC->>QB: Got any results?
+        QB-->>QBC: Return results (more coming)
+    end
+    QB->>QBC: That was all of it
+
+    %% Second flow: direct browser-to-site search
+    Note over QBC,Site: Local Search Plugin
+
+    QBC->>Site: Search for "this"
+    loop While more pages
+        Site-->>QBC: Return next page
+    end
+    Site->>QBC: Last page
+
+```
