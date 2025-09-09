@@ -3,23 +3,24 @@ I use this page to prepare the patch notes to accompany the next release.
 Features listed here are likely to be (possibly partially) finished if you were to compile the source yourself but aren't part of the latest release just yet.
 
 # New version
-This update as the main change introduces local searches. Remote searching (proxied through qBittorrent itself) will remain available and will remain the default option. 
+This update introduces **local search support**, a faster alternative to remote (proxied) searches via qBittorrent. Remote search remains the default, but if you’ve got Python 3 installed, you can now run the same plugins locally for snappier results.
 
 However if you'd like to speed things up a bit there's now an option to install the very same search plugins locally. qBittorrent doesn't need to sit in the middle anymore to handle the search and as a result slow things down. I've included a diagram at the end of this post that might help clarify it (or lead to further confusion).
 But basically everything went like this `QBC search > qBittorrent > torrent site > [qBittorrent > QBC]` with the bit between brackets happening every 2 seconds until there was no more search results to give.
 
-The plugins are the same ones as qBittorrent uses and I've decided to raise the bar and added a Search Plugin Manager. You don't have to drop .py files inside a folder (although you can if you want to). The search window has a button that opens the Search Plugin Manager window, from within this window a list of plugins (courtesy of [qBittorrents wiki](https://github.com/qbittorrent/search-plugins/wiki/Unofficial-search-plugins)) is displayed that you can install with a single click.
+The plugins are the same ones as qBittorrent uses but hopefully easier to obtain through the 'Search Plugin Manager'. You don't have to drop .py files inside a folder (although you can if you want to). The search window has a button that opens the Search Plugin Manager window, from within this window a list of plugins (courtesy of [qBittorrents wiki](https://github.com/qbittorrent/search-plugins/wiki/Unofficial-search-plugins)) is displayed that you can install with a single click.
 
 ## New
-* Local search feature (python 3 must be installed for it to work)
-* **Local search plugin manager window**
+* **Local search feature**
+ (python 3 must be installed for it to work)
+  * **Local search plugin manager window**
 <br/>QBC uses the same plugins as qBittorrent itself, the same method of copy pasting them into the `nova3/engines/` folder can be used
   <br/>**Search plugin manager features:**
-  * Button to open plugins folder 
-  * Lists installed plugins and option to enable or delete them
-    * This list is automatically updated upon changes in the plugin folder (you paste a plugin there, it will show up immediately)
-  * "Purge" option to delete .py files that weren't recognized as plugins
-  * 'installer' that lists the plugins from [qBittorrent's github wiki](https://github.com/qbittorrent/search-plugins/wiki/Unofficial-search-plugins) that will download them straight into the right folder with the click of a button
+    * Button to open plugins folder 
+    * Lists installed plugins and option to enable or delete them
+      * This list is automatically updated upon changes in the plugin folder (you paste a plugin there, it will show up immediately)
+    * "Purge" option to delete .py files that weren't recognized as plugins
+    * 'installer' that lists the plugins from [qBittorrent's github wiki](https://github.com/qbittorrent/search-plugins/wiki/Unofficial-search-plugins) that will download them straight into the right folder with the click of a button
   * Option to manually add a URL targetting .py search plugin file (will download it and place it in the right folder)
 * **Remote search plugin manager window**
   * All features that were added for local search plugins were added for remote plugins as well wherever possible. The same single click installer, linking to a .py url etc. 
@@ -39,10 +40,12 @@ The plugins are the same ones as qBittorrent uses and I've decided to raise the 
 * Progress indicator on the tab no longer shows up randomly
 
 ## Tweaks
-* RSS rule plugin tab and bar now are now consistent in appearance between all tabs
-* Main Window tabs now feature icons
-  * Allows the Search Tab to change its icon depending on mode it is set to
-  * Makes them a bit wider which is better for accessibility
+* **RSS rule plugin [tab] bar** 
+  * Now consistent in appearance everywhere it shows up (all main tabs)
+* **Main Window tabs** 
+  * Added icons
+    * Allows the Search Tab to change its icon depending on mode it is set to
+    * Makes the tabs wider increasing accessibility
 * **Search**
   * **Search plugin manager** 
     * Button to open it now has the number of installed plugins next to the icon
@@ -63,10 +66,15 @@ The plugins are the same ones as qBittorrent uses and I've decided to raise the 
   * They're very simple containers now that host SearchPluginControl.xaml which intelligently (depending on viewmodel) changes a few controls but mostly reuses the same layout/code for both windows
 * More documentation added in the form of comments
 * Removed `NullToBoolConverter`, Avalonia's own ObjectConverter.IsNotNull does the same thing
+* **Code cleanup**
+  * Removed unused classes that contained a lot of warnings making for a much cleaner build process
+  * Various other warning related changes that should not affect functionality but now make for what should be a 100% clean build process
 
 ## Other
-Previously all of QBC was MIT licensed, the exception to this from now on is that everything inside the `nova3` folder is GPLv3 licensed.
-The folder contains code straight from qBittorrent's search plugin implementation. Code interacting with it in QBC has been developed independently as to avoid being considered a derivative work (avoids licensing issues).
+The nova3 plugin system is sourced directly from qBittorrent and falls under GPLv3. All QBC code interacting with it has been developed independently and remains MIT-licensed.
+
+## Next Release
+The next release is likely to add the ability to minimize to tray and to monitor a folder for .torrent folders to be added automatically.
 
 ## Diagram 
 ```mermaid
