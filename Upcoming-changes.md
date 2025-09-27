@@ -35,6 +35,7 @@ In fact the logo color customization is the main feature of this release. I have
 * **Preferences window**
   * Fixed Search bar icon, no longer gets clipped
   * Fixed tab icon spacing
+  * Fixed search plugin window not being draggable when clicking on the title bar text (and added missing titlebar icon)
 
 ## Tweaks
 * Login window `How to` tab reformatted for a more consistent look
