@@ -3,20 +3,20 @@ I use this page to prepare the patch notes to accompany the next release.
 Features listed here are likely to be (possibly partially) finished if you were to compile the source yourself but aren't part of the latest release just yet.
 
 # New version
-The last two updates were rather large ones. This one is smaller, focusing on some simpler things.
-1) Get the install size down and for there to be far fewer files*
-2) Revamp the local settings window
-3) Support for monitoring a folder for .torrent files to be automatically added
-4) Redo the logo (and logo customization section)
+So what were the goals? Well:
+1) Getting the install size down and reducing the amount of files in a release*
+2) Restyling the local settings window to be more like remote preferences
+3) Adding support for monitoring a folder for .torrent files to be automatically added
+4) Redesigning the logo and logo customization section
+5) Cleaning up the code base, I try to stick to the usual mantras like <abbr title="Don't repeat yourself">DRY</abbr>, <abbr title="Keep it simple stupid">KISS</abbr>, separation of concerns etc etc. They don't make for exciting reading as to you (presumably end-user) it changes little. Some minor performance enhancement might have come out of it but I didn't benchmark and would expect it 
 
-The previous logo was basically the same as qBittorrent, but as an SVG with slightly different colors. The new one is still very much inspired by it, but not a replication. The code behind got a nice cleanup as well and if you don't like it the icon customization options within QBC got an upgrade!
-In fact the logo color customization is the main feature of this release. I have iterated on the UI many times before coming up with something I was happy with. It fits a surprising amount of information in a limited space... and it gave me a good excuse to mess about with some animation features / more advanced techniques.
+The previous logo was largely the same as qBittorrent, but as an SVG with slightly different colors and a C-shape added to it. The new one is still very much inspired by it, but much less of a replication. I hope everyone likes it - if not, overwriting a .ico file and restarting the app should work (I won't be offended!).
+For those that do like the logo but not the colors, the good news is that I went ham on the logo customization section! In fact the logo color customization is the main feature of this release. 
+I have iterated on the UI for it many times before coming up with something that 
+1) looks good (in my opinion), 
+2) Fits a lot of information without feeling cluttered
 
-* I didn't realize there was a 'release' folder inside the release folder - so this turned out to be easier than I thought. My apologies for wasting everyone's precious bandwidth before. 
-
-![new logo](https://raw.githubusercontent.com/Axeia/qBittorrentCompanion/refs/heads/main/qBittorrentCompanion/Assets/qbc-logo.svg)
-
-*Sorry light mode users, you're seeing the dark mode icon. It's the only one on GitHub (and thus something I can preview easily) although the app comes with multiple to pick from they're all generated from using this one as the base.
+* *I didn't realize there was a 'release' folder inside the release folder - so a big part of this this turned out to be easier than I thought. My apologies for wasting everyone's precious bandwidth before.*
 
 ## New
 * **Brand new icon**<br/>
@@ -28,8 +28,7 @@ In fact the logo color customization is the main feature of this release. I have
     * Icons can be assigned to dark/light mode separately
     * Icon color schemes are exported as a backup
       * Alternatively, you can share them with others by just sending over a tiny .json file
-    * Popular preview sizes all visible at the same time
-      * Technically the preview sizes and descriptions are for Windows as I couldn't find the same kind of information for Linux
+    * Popular preview sizes all visible at the same time</br>)
 
 ## Bug fixes
 * **Preferences window**
@@ -47,14 +46,31 @@ In fact the logo color customization is the main feature of this release. I have
 * Login window `How to` tab reformatted for a more consistent look
 
 ## Code changes
-* ColorTestView updated to show both dark and light mode colors simultaneously 
-* Build commands simplified (more is specified in `.csproj`)
+* ColorTestView updated to show both dark and light mode colors simultaneously (just a reference to see what the fluent theme colors are about in the xaml previewer. This isn't even displayed anywhere to end users)
+* Build commands simplified (more is specified in `.csproj`) leading to shorter, simpler commands
 * [`Avalonia.Svg.Skia`](https://github.com/wieslawsoltes/Svg.Skia) was added
-  * Keeping a logo in .axaml and .svg is asking for things to fall out of sync at some point 
-  * Simplifies some of the code
+  * Keeping a logo in .axaml and .svg is asking for trouble imo, bound to fall out of sync at some point 
+    * Added bonus is that it simplifies some of the code
+  * Lead to substantial changes in icon related code
 * Wherever possible rather than using a `ComboBox.ItemTemplate` now `DisplayMemberBinding` is used instead
 * LocalSettingsWindow now has a proper view model / and has been divided up into multiple Views (with their own viewmodels)
+* **Converters** 
+  * **Deleted:**
+    * `BittorrentProtocolToBoolConverter`, `BoolToClassConverter`, `BoolToIconConverter`, `ColorToHexConverter`, `DoubleMatchToBoolConverter`, `StringMatchToBoolConverter`<br/> 
+      I think most of the Bool converters got replaced by the `Classes.AddThisClassNameIfTrue="{Binding Property}"` and then doing the rest through styles targetting the class. 
+  * **Survivors:**
+    * The converters that survived this culling got a makeover (removed unused `using ___` references. Addressed warnings, removed empty lines and added documentation)
+* **DataConverter** <br/>
+  * Replaced `string[] Sizes` in various places. Just one `enum ByteUnit` in `DataConverter`.
+  * Replaced `ParseUnit(string)` functionality with a `public Dictionary<ByteUnit, long>`
+  * Replaced `GetMultiplierForUnit` with `Dictionary<ByteUnit, long> Multipliers`
+  * Icon related settings branched out to `App.axaml.cs`, it's the first to have access to `avares://` and thus can create logos on startup 
+* **Other classes** <br/> 
+  Lots of classes had to be adjusted to the new `ByteUnit` enum in DataConverter, it's only a small change but affected a dozen or so files.
+  * I have been exploring `extensions` , and `record` I didn't quite get how they were supposed to be used before. `SkSvgExtensions`, `XDocumentExtensions` and `ColorExtensions` are new to this release and greatly helped in keeping the icon creation code rather lean looking. ColorProfiles seemed like a great candidate for using a `record` which made writing the undo feature super easy.
 
 ## Other
 Normally not much is mentioned in this section, this time it's one of the the main points. 
 The release zip should be about a fifth of its previous size and instead of files in the triple digits it should be in the double digits. 
+
+## What's next? I have not decided on it yet. You may notice some new options in the local settings that simply state not implemented. So one or multiple of those might be part of the next release. As is rather obvious I'm going for a windows fluent style in some areas of the application (settings/preferences mainly) and I found an interesting project '[Fluent Avalonia](https://github.com/amwx/FluentAvalonia)' which does it better than I did so QBC might jump on that band wagon which could result in some major visual changes. 
