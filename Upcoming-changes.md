@@ -8,7 +8,7 @@ So what were the goals? Well:
 2) Restyling the local settings window to be more like remote preferences
 3) Adding support for monitoring a folder for .torrent files to be automatically added
 4) Redesigning the logo and logo customization section
-5) Cleaning up the code base, I try to stick to the usual mantras like <abbr title="Don't repeat yourself">DRY</abbr>, <abbr title="Keep it simple stupid">KISS</abbr>, separation of concerns etc etc. They don't make for exciting reading as to you (presumably end-user) it changes little. Some minor performance enhancement might have come out of it but I didn't benchmark and would expect it 
+5) Cleaning up the code base, I try to stick to the usual mantras like <abbr title="Don't repeat yourself">DRY</abbr>, <abbr title="Keep it simple stupid">KISS</abbr>, separation of concerns, [early exits](https://dev.to/dkthelearner/embracing-early-exits-refactoring-concepts-in-programming-with-real-world-examples-3406) etc etc. They don't make for exciting reading as to you (presumably end-user) it changes little. Some minor performance enhancement might have come out of it but I didn't benchmark and would expect it to very minor.
 
 The previous logo was largely the same as qBittorrent, but as an SVG with slightly different colors and a C-shape added to it. The new one is still very much inspired by it, but much less of a replication. I hope everyone likes it - if not, overwriting a .ico file and restarting the app should work (I won't be offended!).
 For those that do like the logo but not the colors, the good news is that I went ham on the logo customization section! In fact the logo color customization is the main feature of this release. 
@@ -44,6 +44,8 @@ I have iterated on the UI for it many times before coming up with something that
 
 ## Tweaks
 * Login window `How to` tab reformatted for a more consistent look
+* Transfers tab side bar icon size scaled down
+* Titlebar settings icon changed to be vertically aligned better, reduced in sized and outlined rather than filled
 
 ## Code changes
 * ColorTestView updated to show both dark and light mode colors simultaneously (just a reference to see what the fluent theme colors are about in the xaml previewer. This isn't even displayed anywhere to end users)
@@ -73,4 +75,5 @@ I have iterated on the UI for it many times before coming up with something that
 Normally not much is mentioned in this section, this time it's one of the the main points. 
 The release zip should be about a fifth of its previous size and instead of files in the triple digits it should be in the double digits. 
 
-## What's next? I have not decided on it yet. You may notice some new options in the local settings that simply state not implemented. So one or multiple of those might be part of the next release. As is rather obvious I'm going for a windows fluent style in some areas of the application (settings/preferences mainly) and I found an interesting project '[Fluent Avalonia](https://github.com/amwx/FluentAvalonia)' which does it better than I did so QBC might jump on that band wagon which could result in some major visual changes. 
+## What's next? 
+I have not decided on it yet. You may notice some new options in the local settings that simply state not implemented. So one or multiple of those might be part of the next release. As is rather obvious I'm going for a windows fluent style in some areas of the application (settings/preferences mainly) and I found an interesting project '[Fluent Avalonia](https://github.com/amwx/FluentAvalonia)' which does it better than I did so QBC might jump on that band wagon which could result in some major visual changes. 
