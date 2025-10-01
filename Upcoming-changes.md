@@ -3,12 +3,12 @@ I use this page to prepare the patch notes to accompany the next release.
 Features listed here are likely to be (possibly partially) finished if you were to compile the source yourself but aren't part of the latest release just yet.
 
 # New version
-So what were the goals? Well:
+Goals for this version:
 1) Getting the install size down and reducing the amount of files in a release*
-2) Restyling the local settings window to be more like remote preferences
+2) Restyling the local settings window to be more in line with remote preferences
 3) Adding support for monitoring a folder for .torrent files to be automatically added
 4) Redesigning the logo and logo customization section
-5) Cleaning up the code base, I try to stick to the usual mantras like <abbr title="Don't repeat yourself">DRY</abbr>, <abbr title="Keep it simple stupid">KISS</abbr>, separation of concerns, [early exits](https://dev.to/dkthelearner/embracing-early-exits-refactoring-concepts-in-programming-with-real-world-examples-3406) etc etc. They don't make for exciting reading as to you (presumably end-user) it changes little. Some minor performance enhancement might have come out of it but I didn't benchmark and would expect it to very minor.
+5) Cleaning up the code base, I try to stick to the usual mantras like <abbr title="Don't repeat yourself">DRY</abbr>, <abbr title="Keep it simple stupid">KISS</abbr>, separation of concerns, [early exits](https://dev.to/dkthelearner/embracing-early-exits-refactoring-concepts-in-programming-with-real-world-examples-3406) etc etc. They don't make for exciting reading as to you (presumably end-user) it changes little. Some minor performance improvements might have come out of it but I didn't benchmark and would expect it to be negligible.
 
 The previous logo was largely the same as qBittorrent, but as an SVG with slightly different colors and a C-shape added to it. The new one is still very much inspired by it, but much less of a replication. I hope everyone likes it - if not, overwriting a .ico file and restarting the app should work (I won't be offended!).
 For those that do like the logo but not the colors, the good news is that I went ham on the logo customization section! In fact the logo color customization is the main feature of this release. 
@@ -51,22 +51,28 @@ I have iterated on the UI for it many times before coming up with something that
 * ColorTestView updated to show both dark and light mode colors simultaneously (just a reference to see what the fluent theme colors are about in the xaml previewer. This isn't even displayed anywhere to end users)
 * Build commands simplified (more is specified in `.csproj`) leading to shorter, simpler commands
 * [`Avalonia.Svg.Skia`](https://github.com/wieslawsoltes/Svg.Skia) was added
-  * Keeping a logo in .axaml and .svg is asking for trouble imo, bound to fall out of sync at some point 
-    * Added bonus is that it simplifies some of the code
-  * Lead to substantial changes in icon related code
+  * Previously the logo was defined as a .svg for actual usage and .axaml for interactive display. Now the SVG is used for both purposes.
+    <br/>Added bonus is that it simplified some of the code.
+  * Substantial changes in icon related code (`App.axaml.cs` and `IcoHelper` mainly)
+* `IcoHelper` now uses a lot more different sizes (all of the ones [suggested by Microsoft](https://learn.microsoft.com/en-us/windows/apps/design/style/iconography/app-icon-construction#icon-scaling)) and uses a SVG rather than a ViewBox as the source
 * Wherever possible rather than using a `ComboBox.ItemTemplate` now `DisplayMemberBinding` is used instead
 * LocalSettingsWindow now has a proper view model / and has been divided up into multiple Views (with their own viewmodels)
 * **Converters** 
   * **Deleted:**
-    * `BittorrentProtocolToBoolConverter`, `BoolToClassConverter`, `BoolToIconConverter`, `ColorToHexConverter`, `DoubleMatchToBoolConverter`, `StringMatchToBoolConverter`<br/> 
-      I think most of the Bool converters got replaced by the `Classes.AddThisClassNameIfTrue="{Binding Property}"` and then doing the rest through styles targetting the class. 
+    * `BittorrentProtocolToBoolConverter`, `BoolToClassConverter`, `BoolToIconConverter`, `ColorToHexConverter`, `DoubleMatchToBoolConverter`, `StringMatchToBoolConverter`, `StringNotEmptyToBoolConverter`<br/> 
+      I think most of the Bool converters got replaced by the `Classes.AddThisClassNameIfTrue="{Binding Property}"` and then doing the rest through styles targeting the class. Avalonia provides some String converters itself, no need to re-invent the wheel. 
+  * Those that got used in one location got moved to the `Resources` of the relevant control rather than in App.axaml (might benefit memory usage slightly)
   * **Survivors:**
-    * The converters that survived this culling got a makeover (removed unused `using ___` references. Addressed warnings, removed empty lines and added documentation)
+    * The converters that survived this culling got a makeover 
+      * Removed unused `using ___` references
+      * Addressed warnings
+      * Removed empty lines 
+      * Added tons of documentation (partially by AI)
 * **DataConverter** <br/>
   * Replaced `string[] Sizes` in various places. Just one `enum ByteUnit` in `DataConverter`.
   * Replaced `ParseUnit(string)` functionality with a `public Dictionary<ByteUnit, long>`
   * Replaced `GetMultiplierForUnit` with `Dictionary<ByteUnit, long> Multipliers`
-  * Icon related settings branched out to `App.axaml.cs`, it's the first to have access to `avares://` and thus can create logos on startup 
+  * Icon related settings branched out to `App.axaml.cs`, it's the first to have access to `avares://` and thus can create logos on startup
 * **Other classes** <br/> 
   Lots of classes had to be adjusted to the new `ByteUnit` enum in DataConverter, it's only a small change but affected a dozen or so files.
   * I have been exploring `extensions` , and `record` I didn't quite get how they were supposed to be used before. `SkSvgExtensions`, `XDocumentExtensions` and `ColorExtensions` are new to this release and greatly helped in keeping the icon creation code rather lean looking. ColorProfiles seemed like a great candidate for using a `record` which made writing the undo feature super easy.
