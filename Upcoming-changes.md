@@ -78,6 +78,7 @@ I have iterated on the UI for it many times before coming up with something that
 * **Other classes** <br/> 
   Lots of classes had to be adjusted to the new `ByteUnit` enum in DataConverter, it's only a small change but affected a dozen or so files.
   * I have been exploring `extensions` , and `record` I didn't quite get how they were supposed to be used before. `SkSvgExtensions`, `XDocumentExtensions` and `ColorExtensions` are new to this release and greatly helped in keeping the icon creation code rather lean looking. ColorProfiles seemed like a great candidate for using a `record` which made writing the undo feature super easy.
+* Updated `Avalonia`, `Avalonia.Controls.ColorPicker`, `Avalonia.Controls.DataGrid`, `Avalonia.Diagnostics`, `Avalonia.Fonts.Inter`, `Avalonia.ReactiveUI`, `Avalonia.Themes.Fluent`, `FluentIcons.Avalonia`, `HtmlAgilityPack`, `Newtonsoft.Json`, `Skia.Controls.Avalonia`, `Svg.Controls.Skia.Avalonia`
 
 ## Other
 Normally not much is mentioned in this section, this time it's one of the the main points. 
