@@ -46,6 +46,7 @@ I have iterated on the UI for it many times before coming up with something that
 * Login window `How to` tab reformatted for a more consistent look
 * Transfers tab side bar icon size scaled down
 * Titlebar settings icon changed to be vertically aligned better, reduced in sized and outlined rather than filled
+* Flag icons for peers are now temporarily cached speeding things up
 
 ## Code changes
 * ColorTestView updated to show both dark and light mode colors simultaneously (just a reference to see what the fluent theme colors are about in the xaml previewer. This isn't even displayed anywhere to end users)
