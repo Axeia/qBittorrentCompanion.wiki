@@ -28,7 +28,8 @@ I have iterated on the UI for it many times before coming up with something that
     * Icons can be assigned to dark/light mode separately
     * Icon color schemes are exported as a backup
       * Alternatively, you can share them with others by just sending over a tiny .json file
-    * Popular preview sizes all visible at the same time</br>)
+    * Popular preview sizes all visible at the same time</br>
+    * Now keeps a change history allowing both undo and redo actions (including <kbd>ctrl+z</kbd> &amp; <kbd>ctrl+y</kbd> hotkey support)
 
 ## Bug fixes
 * **Preferences window**
