@@ -30,7 +30,8 @@ I have iterated on the UI for it many times before coming up with something that
       * Alternatively, you can share them with others by just sending over a tiny .json file
     * Popular preview sizes all visible at the same time</br>
     * Now keeps a change history allowing both undo and redo actions (including <kbd>ctrl+z</kbd> &amp; <kbd>ctrl+y</kbd> hotkey support)
-
+  * Drag and drop(Not sure if this is new or a bug fix)
+    * This was supposed to be already working, but it did not and I could not tell from the code how it was supposed to. Regardless, dropping .torrent files on the Transfers tab main data grid should queue them up now.
 ## Bug fixes
 * **Preferences window**
   * Fixed Search bar icon, no longer gets clipped
@@ -79,10 +80,11 @@ I have iterated on the UI for it many times before coming up with something that
   Lots of classes had to be adjusted to the new `ByteUnit` enum in DataConverter, it's only a small change but affected a dozen or so files.
   * I have been exploring `extensions` , and `record` I didn't quite get how they were supposed to be used before. `SkSvgExtensions`, `XDocumentExtensions` and `ColorExtensions` are new to this release and greatly helped in keeping the icon creation code rather lean looking. ColorProfiles seemed like a great candidate for using a `record` which made writing the undo feature super easy.
 * Updated `Avalonia`, `Avalonia.Controls.ColorPicker`, `Avalonia.Controls.DataGrid`, `Avalonia.Diagnostics`, `Avalonia.Fonts.Inter`, `Avalonia.ReactiveUI`, `Avalonia.Themes.Fluent`, `FluentIcons.Avalonia`, `HtmlAgilityPack`, `Newtonsoft.Json`, `Skia.Controls.Avalonia`, `Svg.Controls.Skia.Avalonia`
-
+* AutoPropertyChangedGenerator
+  * Updated nugets which resulted in having to make a few changes in the generator files, but this does finally resolve those pesky MutableCollection warnings that have been cluttering up the error/warning list for a while now.
 ## Other
-Normally not much is mentioned in this section, this time it's one of the the main points. 
-The release zip should be about a fifth of its previous size and instead of files in the triple digits it should be in the double digits. 
+Normally there's nothing to mention in this section, this time it's one of the the main points. 
+The release zip should be about a fifth of its previous size and instead of files in the triple digits it should be in the double digits. Slimmer and sleeker than ever! 
 
 ## What's next? 
-I have not decided on it yet. You may notice some new options in the local settings that simply state not implemented. So one or multiple of those might be part of the next release. As is rather obvious I'm going for a windows fluent style in some areas of the application (settings/preferences mainly) and I found an interesting project '[Fluent Avalonia](https://github.com/amwx/FluentAvalonia)' which does it better than I did so QBC might jump on that band wagon which could result in some major visual changes. 
+I have not decided yet. You may notice some new options in the local settings that simply state not implemented. So one or multiple of those might be part of the next release. As is rather obvious I'm going for a windows fluent style in some areas of the application (settings/preferences mainly) and I found an interesting project '[Fluent Avalonia](https://github.com/amwx/FluentAvalonia)' which does it better than I did so QBC might jump on that band wagon which could result in some major visual improvement. 
