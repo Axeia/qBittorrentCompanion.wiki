@@ -1,20 +1,17 @@
-I use this page to prepare the patch notes to accompany the next release. 
+This page is used as a staging ground for future patch notes accompanying the next release. 
 
-Features listed here are likely to be (possibly partially) finished if you were to compile the source yourself but aren't part of the latest release just yet.
+Features listed here are likely to be (possibly partially) finished in the most recent code base but aren't in any release yet. 
 
 # New version
 Goals for this version:
-1) Getting the install size down and reducing the amount of files in a release*
+1) Reducing both the amount of files as well as the size for releases
 2) Restyling the local settings window to be more in line with remote preferences
 3) Adding support for monitoring a folder for .torrent files to be automatically added
-4) Redesigning the logo and logo customization section
-5) Cleaning up the code base, I try to stick to the usual mantras like <abbr title="Don't repeat yourself">DRY</abbr>, <abbr title="Keep it simple stupid">KISS</abbr>, separation of concerns, [early exits](https://dev.to/dkthelearner/embracing-early-exits-refactoring-concepts-in-programming-with-real-world-examples-3406) etc etc. They don't make for exciting reading as to you (presumably end-user) it changes little. Some minor performance improvements might have come out of it but I didn't benchmark and would expect it to be negligible.
+4) Redesigning the logo and logo customization section (this is the big one really)
+5) Cleaning up the code base, I try to stick to the usual mantras like <abbr title="Don't repeat yourself">DRY</abbr>, <abbr title="Keep it simple stupid">KISS</abbr>, separation of concerns, [early exits](https://dev.to/dkthelearner/embracing-early-exits-refactoring-concepts-in-programming-with-real-world-examples-3406) etc etc. They don't make for exciting reading as to you (presumably end-user) it changes little. Some minor performance improvements might have come out of it but I didn't benchmark anything and would expect it to be negligible.
 
 The previous logo was largely the same as qBittorrent, but as an SVG with slightly different colors and a C-shape added to it. The new one is still very much inspired by it, but much less of a replication. I hope everyone likes it - if not, overwriting a .ico file and restarting the app should work (I won't be offended!).
 For those that do like the logo but not the colors, the good news is that I went ham on the logo customization section! In fact the logo color customization is the main feature of this release. 
-I have iterated on the UI for it many times before coming up with something that 
-1) looks good (in my opinion), 
-2) Fits a lot of information without feeling cluttered
 
 * *I didn't realize there was a 'release' folder inside the release folder - so a big part of this this turned out to be easier than I thought. My apologies for wasting everyone's precious bandwidth before.*
 
@@ -22,16 +19,15 @@ I have iterated on the UI for it many times before coming up with something that
 * **Brand new icon**<br/>
   * More distinct from qBittorrent's icon. I don't want to give the false impression that QBC is all that closely associated with it or infringe upon any copyright. The new icon was inspired by the old one and by globe stands (the ones with a world map). 
 * **Local Settings** <br/> Revamped to look more like `Preferences`, divided up into tabs<br/>
-  It's more of an improved version of the preferences look, so it will likely be restyled in the future
+  In a sort of role reversal it will be preferences that gets updated in the future to resemble local settings more
   * **Icon customization** 
     * Multiple presets to pick from, including some generated from the accent color of your OS!
     * Icons can be assigned to dark/light mode separately
-    * Icon color schemes are exported as a backup
-      * Alternatively, you can share them with others by just sending over a tiny .json file
+    * Icon color schemes can both be exported and imported (as a full blown SVG or as .json color scheme file)
     * Popular preview sizes all visible at the same time</br>
     * Now keeps a change history allowing both undo and redo actions (including <kbd>ctrl+z</kbd> &amp; <kbd>ctrl+y</kbd> hotkey support)
-  * Drag and drop(Not sure if this is new or a bug fix)
-    * This was supposed to be already working, but it did not and I could not tell from the code how it was supposed to. Regardless, dropping .torrent files on the Transfers tab main data grid should queue them up now.
+* **Drag and drop support** *(Not sure if this is new or a bug fix)*
+  * This was supposed to be already working, but it did not and I could not tell from the code how it was supposed to. Regardless, dropping .torrent files on the Transfers tab main data grid should queue them up now.
 ## Bug fixes
 * **Preferences window**
   * Fixed Search bar icon, no longer gets clipped
@@ -81,12 +77,13 @@ I have iterated on the UI for it many times before coming up with something that
   * I have been exploring `extensions` , and `record` I didn't quite get how they were supposed to be used before. `SkSvgExtensions`, `XDocumentExtensions` and `ColorExtensions` are new to this release and greatly helped in keeping the icon creation code rather lean looking. ColorProfiles seemed like a great candidate for using a `record` which made writing the undo feature super easy.
 * Updated `Avalonia`, `Avalonia.Controls.ColorPicker`, `Avalonia.Controls.DataGrid`, `Avalonia.Diagnostics`, `Avalonia.Fonts.Inter`, `Avalonia.ReactiveUI`, `Avalonia.Themes.Fluent`, `FluentIcons.Avalonia`, `HtmlAgilityPack`, `Newtonsoft.Json`, `Skia.Controls.Avalonia`, `Svg.Controls.Skia.Avalonia`
 * AutoPropertyChangedGenerator
-  * Updated nugets which resulted in having to make a few changes in the generator files, but this does finally resolve those pesky MutableCollection warnings that have been cluttering up the error/warning list for a while now.
+  * Updated NuGets (downside: Generator files needed changes, Upside: Finally resolved the pesky MutableCollection conflict warnings)
+
 ## Other
 Normally there's nothing to mention in this section, this time it's one of the the main points. 
 The release zip should be about a fifth of its previous size and instead of files in the triple digits it should be in the double digits. Slimmer and sleeker than ever! 
 
 ## What's next? 
-I have not decided yet. You may notice some new options in the local settings that simply state not implemented. So one or multiple of those might be part of the next release. As is rather obvious I'm going for a windows fluent style in some areas of the application (settings/preferences mainly) and I found an interesting project '[Fluent Avalonia](https://github.com/amwx/FluentAvalonia)' which does it better than I did so QBC might jump on that band wagon which could result in some major visual improvement. 
+This is undecided as of yet. You may notice some new options in the local settings that simply state not implemented. So one or multiple of those might be part of the next release. As is rather obvious I'm going for a windows fluent style in some areas of the application (settings/preferences mainly) and I found an interesting project '[Fluent Avalonia](https://github.com/amwx/FluentAvalonia)' which does it better than I did so QBC might jump on that band wagon which could result in some major visual improvement. 
 
-Avalonia's Telegram channel has been teasing upcoming markdown support. Currently QBC uses a custom hastily written simplified HTML control, if Avalonia allows for similar functionality of its own I'll switch over to that.
+Avalonia's Telegram channel has been teasing markdown support in a soon to be released version. Currently QBC uses a custom hastily written simplified HTML control which more or less has the same intention. The Avalonia devs definitely know their stuff better than me so that will be something to switch over to.
