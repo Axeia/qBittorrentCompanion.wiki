@@ -88,3 +88,5 @@ The release zip should be about a fifth of its previous size and instead of file
 
 ## What's next? 
 I have not decided yet. You may notice some new options in the local settings that simply state not implemented. So one or multiple of those might be part of the next release. As is rather obvious I'm going for a windows fluent style in some areas of the application (settings/preferences mainly) and I found an interesting project '[Fluent Avalonia](https://github.com/amwx/FluentAvalonia)' which does it better than I did so QBC might jump on that band wagon which could result in some major visual improvement. 
+
+Avalonia's Telegram channel has been teasing upcoming markdown support. Currently QBC uses a custom hastily written simplified HTML control, if Avalonia allows for similar functionality of its own I'll switch over to that.
