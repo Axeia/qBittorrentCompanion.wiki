@@ -26,6 +26,8 @@ For those that do like the logo but not the colors, the good news is that I went
     * Icon color schemes can both be exported and imported (as a full blown SVG or as .json color scheme file)
     * Popular preview sizes all visible at the same time</br>
     * Now keeps a change history allowing both undo and redo actions (including <kbd>ctrl+z</kbd> &amp; <kbd>ctrl+y</kbd> hotkey support)
+  * **Monitored Directories**
+    * Have folders monitored for .torrent files and whenever QBC is running it will find them and add them to downloads. To avoid adding them over and over the .torrent file will have to moved, renamed or deleted (you can configure which).
 * **Drag and drop support** *(Not sure if this is new or a bug fix)*
   * This was supposed to be already working, but it did not and I could not tell from the code how it was supposed to. Regardless, dropping .torrent files on the Transfers tab main data grid should queue them up now.
 ## Bug fixes
@@ -83,7 +85,9 @@ For those that do like the logo but not the colors, the good news is that I went
 Normally there's nothing to mention in this section, this time it's one of the the main points. 
 The release zip should be about a fifth of its previous size and instead of files in the triple digits it should be in the double digits. Slimmer and sleeker than ever! 
 
+Changed the image host for files used in the README.MD file (displayed on the github main page for this project) as imgur opted not to play game with the UKs draconian laws and simply stopped serving images to it entirely. 
+
 ## What's next? 
 This is undecided as of yet. You may notice some new options in the local settings that simply state not implemented. So one or multiple of those might be part of the next release. As is rather obvious I'm going for a windows fluent style in some areas of the application (settings/preferences mainly) and I found an interesting project '[Fluent Avalonia](https://github.com/amwx/FluentAvalonia)' which does it better than I did so QBC might jump on that band wagon which could result in some major visual improvement. 
 
-Avalonia's Telegram channel has been teasing markdown support in a soon to be released version. Currently QBC uses a custom hastily written simplified HTML control which more or less has the same intention. The Avalonia devs definitely know their stuff better than me so that will be something to switch over to.
+Avalonia from what I understand now supports markdown. When I started this project I wanted to use some simple text formatting and opted to use HTML and wrote my own simple hastily written custom control. It is... not without issues and definitely not on the same level as what I expect from the Avalonia devs. So sooner or later the plan will be to use the newly added markdown support.
