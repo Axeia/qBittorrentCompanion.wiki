@@ -88,6 +88,11 @@ The release zip should be about a fifth of its previous size and instead of file
 Changed the image host for files used in the README.MD file (displayed on the github main page for this project) as imgur opted not to play game with the UKs draconian laws and simply stopped serving images to it entirely. 
 
 ## What's next? 
-This is undecided as of yet. You may notice some new options in the local settings that simply state not implemented. So one or multiple of those might be part of the next release. As is rather obvious I'm going for a windows fluent style in some areas of the application (settings/preferences mainly) and I found an interesting project '[Fluent Avalonia](https://github.com/amwx/FluentAvalonia)' which does it better than I did so QBC might jump on that band wagon which could result in some major visual improvement. 
+This is undecided as of yet but likely one (or multiple) of the points below
+* You may notice some new options in the local settings that simply state not implemented. So one or multiple of those might be part of the next release.
+* As is rather obvious I'm going for a windows fluent style in some areas of the application (settings/preferences mainly) and I found an interesting project '[Fluent Avalonia](https://github.com/amwx/FluentAvalonia)' which does it better than I did so QBC might jump on that band wagon which could result in some major visual improvement. 
 
-Avalonia from what I understand now supports markdown. When I started this project I wanted to use some simple text formatting and opted to use HTML and wrote my own simple hastily written custom control. It is... not without issues and definitely not on the same level as what I expect from the Avalonia devs. So sooner or later the plan will be to use the newly added markdown support.
+**Avalonia 11.3**
+Avalonia 11.3 Brings some new features that I can already think of some uses for.
+* Markdown support - When I started this project I wanted to use some simple text formatting and opted to use HTML and wrote my own simple hastily written custom control. It is... not without issues and definitely not on the same level as what I expect from the Avalonia devs. Switching over to Avalonia's newfound markdown support would be wise.
+* Container Queries - Mostly intended for making mobile development and jumping between landscape and portrait mode easier I imagine. But I can think of some uses for it for QBC's desktop version. (The options for adding torrents for example take up a lot of vertical width but don't need a lot of horizontal space, it could be a multi-column layout if the width is available)
