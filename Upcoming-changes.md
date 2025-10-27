@@ -80,6 +80,7 @@ For those that do like the logo but not the colors, the good news is that I went
 * Updated `Avalonia`, `Avalonia.Controls.ColorPicker`, `Avalonia.Controls.DataGrid`, `Avalonia.Diagnostics`, `Avalonia.Fonts.Inter`, `Avalonia.ReactiveUI`, `Avalonia.Themes.Fluent`, `FluentIcons.Avalonia`, `HtmlAgilityPack`, `Newtonsoft.Json`, `Skia.Controls.Avalonia`, `Svg.Controls.Skia.Avalonia`
 * AutoPropertyChangedGenerator
   * Updated NuGets (downside: Generator files needed changes, Upside: Finally resolved the pesky MutableCollection conflict warnings)
+  * Added new `[AlsoNotify]` annotation (see the readme in the projects directory for details). Basically I discovered [MVVM's ObservableProperty](https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/generators/observableproperty) which more or less does the same as my `[AutoPropertyChanged]` implementation. I'd switch over to it if it wasn't a huge hassle and lacking support for proxy properties. Instead I chose to implement a feature similar to what they have - to notify dependent properties easily
 
 ## Other
 Normally there's nothing to mention in this section, this time it's one of the the main points. 
@@ -93,6 +94,7 @@ This is undecided as of yet but likely one (or multiple) of the points below
 * As is rather obvious I'm going for a windows fluent style in some areas of the application (settings/preferences mainly) and I found an interesting project '[Fluent Avalonia](https://github.com/amwx/FluentAvalonia)' which does it better than I did so QBC might jump on that band wagon which could result in some major visual improvement. 
 
 **Avalonia 11.3**
+
 Avalonia 11.3 Brings some new features that I can already think of some uses for.
 * Markdown support - When I started this project I wanted to use some simple text formatting and opted to use HTML and wrote my own simple hastily written custom control. It is... not without issues and definitely not on the same level as what I expect from the Avalonia devs. Switching over to Avalonia's newfound markdown support would be wise.
 * Container Queries - Mostly intended for making mobile development and jumping between landscape and portrait mode easier I imagine. But I can think of some uses for it for QBC's desktop version. (The options for adding torrents for example take up a lot of vertical width but don't need a lot of horizontal space, it could be a multi-column layout if the width is available)
