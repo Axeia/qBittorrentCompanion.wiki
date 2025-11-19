@@ -42,6 +42,8 @@ For those that do like the logo but not the colors, the good news is that I went
   * Fixed Close button being vertically over-endowed 
   * Fixed line numbering not lining up with the lines
 
+# FIX FILTER CRASHING WHEN DELETING A FILE THAT IS BEING FILTERED ON (Line #608 in TorrentsViewModel)
+
 ## Tweaks
 * Login window `How to` tab reformatted for a more consistent look
 * Transfers tab side bar icon size scaled down
