@@ -4,12 +4,11 @@ Features listed here are likely to be (possibly partially) finished in the most 
 
 --
 
-This is going to be a small update, I had bigger plans but it didn't work out.
-I tried adding Avalonia's new markdown support - turns out it required a commercial license.
-Tried adding Avalonia.Markdown (a third party alternative) - but ran into dependency 'hell' with the SVG NuGet and Avalonia.MarkDown wanting different versions of certain things. So QBC for now will stick to its own grab bag of formatting and simplified HTML parser.
-
-So instead if something more substantial it's some more minor tweaks and fixes... or so I thought, until I ran into a problem with my code generator. 
-That's now split off into a separate project.
+An update that ran into a lot of problems
+* I tried adding Avalonia's new markdown support - turns out it required a commercial license.
+* Tried adding Avalonia.Markdown (a third party alternative) - but ran into dependency 'hell' with the SVG NuGet and Avalonia.MarkDown wanting different versions of certain things. So QBC for now will stick to its own grab bag of formatting and simplified HTML parser.
+* Tried building the release - more problems
+  * This was the main trigger for me to make a relatively large charge in the underlying code
 
 ## New
 * **System Tray support**<br/>
@@ -34,6 +33,10 @@ That's now split off into a separate project.
 ## Code changes
 * `ServerStateViewModel` now gets updated instead of overwritten
 * `MainWindowViewModel` no longer has a `UpdateServerState` method, instead `ServerStateViewModel` got its own `Update()` method
+* What was formerly a project within the solution `AutoPropertyChangedGenerator` is now split off into its own project (and NuGet package) `RaiseChangeGenerator`. 
+  * Attributes are consolidated into one file rather than a file per attribute (greatly reducing the number of generated file and making it easier to track errors down
+  * Consistent line endings (no longer will visual studio trigger a warning about these)
+  * Various other minor changes and improvements
 
 ## What's next
 Hopefully I'll get to resolve the current open issue (awaiting more information) and I might have a look 
