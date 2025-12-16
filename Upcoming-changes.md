@@ -37,6 +37,7 @@ An update that ran into a lot of problems
   * Attributes are consolidated into one file rather than a file per attribute (greatly reducing the number of generated file and making it easier to track errors down
   * Consistent line endings (no longer will visual studio trigger a warning about these)
   * Various other minor changes and improvements
+* (M)any files that used the the generator had to be updated to use the new clearer syntax (just [RaiseChange] rather [AutoPropertyChanged]).
 
 ## What's next
 Hopefully I'll get to resolve the current open issue (awaiting more information) and I might have a look 
