@@ -32,3 +32,4 @@ I do realize that system level notifications can be very intrusive so that the o
 ## What's next
 Now that native notification was added the next step is to make them usable by extending the local settings and letting you get (optional) notifications for various events occurring.
 
+https://github.com/Axeia/qBittorrentCompanion/compare/main@%7B2025-12-17-15-15%7D...main@%7B2025-12-30-14-14%7D
