@@ -4,18 +4,24 @@ Features listed here are likely to be (possibly partially) finished in the most 
 
 --
 
-This update mainly addresses the log-in problem that was reported in issue #4 as well as adding support for notifications (although they're not used anywhere yet).
-I'll spare you from the details, but the log-in problem didn't occur in my testing environment. Only in 'releases' and it took me a while to track down what the cause was. Fixing it result in some changes in how I publish things, as did adding support for notifications.
+As expected from the preliminary notification work in the previous patch this version focuses on adding notification support. 
 
 ## New
 * Notifications can be enabled from the local settings window. They come in a "In app" and "native" variant. The native notifications will show even when the app is hidden in the system tray and may overlay other applications, even full screen games.
-  * Which events (Torrent added, Finished download, Connection lost) trigger which type of notification can be customized.  By default only "In app" notifications for finished downloads are shown.
+  * Which events (Torrent added, Finished download, Connection lost) trigger which type of notification can be customized.  By default only "In app" notifications for adding torrents is shown.
+  * Native notifications can be 'suspended' to prevent them for distracting or getting in the way of other tasks. This can be done through the system tray icon and/or `Local settings > Notifications`
+
 
 ## Tweaks
+* Transfers main tab
+  * General sub-tab 
+    * The torrent name is now overlayed on top of the progress bar. 
+  * Context menu for a torrent - icons for quickly adding a category/tag  
 
 ## Bugs squashed
 
 ## Code changes
-* Cleaned up multiple bindings that had more braces than they needed (didn't actually cause errors, just neater without them).
+* NotificationService added, uses the singleton model to allow synchronized changes from both settings and the system tray.
 
 ## What's next
+Most likely I'll improve the handling of connection issues allowing for a graceful automatic reconnect option.
