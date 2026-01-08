@@ -15,8 +15,8 @@ As expected from the preliminary notification work in the previous patch this ve
 ## Tweaks
 * Transfers main tab
   * General sub-tab 
-    * The torrent name is now overlayed on top of the progress bar. 
-  * Context menu for a torrent - icons for quickly adding a category/tag  
+    * The torrent name is now overlayed on top of the progress bar
+  * Context menu for a torrent - icons for quickly adding a category/tag now fit in better
 
 ## Bugs squashed
 
