@@ -15,9 +15,16 @@ As an added bonus, syntax highlighting for regular expressions has been restored
 
 ## Bugs squashed
 * Syntax highlighting functionality has been restored
+* "Open location" for torrent in context menu fixed (addresses issue #6)
+* Pieces in torrent info view now showing properly (was missing the size of pieces)
+
 
 ## Code changes
 * Pretty much all .AXAML files have been updated to use the multi language support
+  * As did some ViewModels
+* TorrentInfoViewModel now correctly uses the 'forced' Prefix [F] for all options
+* Simplified MainWindow graph overlay layout and allowed it to better scale with "Save" button text
+* Where previously text was inserted into the element itself the attribute is used instead now (translation strings don't work otherwise)
 
 ## What's next
 TBD - Might look into adding an auto updating feature.
