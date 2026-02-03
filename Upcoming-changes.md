@@ -6,6 +6,7 @@ Features listed here are likely to be (possibly partially) finished in the most 
 
 The last two updates were minor updates addressing open tickets, this is a bigger one introducing a new feature - multi-language support! 
 As an added bonus, syntax highlighting for regular expressions has been restored.
+The translation might not line up with qBittorrent itself as I think it would be against its license to straight up copy it (GPLv3 for qb, MIT for QBC) so I translated it to Dutch myself.
 
 ## New
 * Main menu option to select the preferred language
