@@ -18,6 +18,7 @@ The translation might not line up with qBittorrent itself as I think it would be
 * Syntax highlighting functionality has been restored
 * "Open location" for torrent in context menu fixed (addresses issue #6)
 * Pieces in torrent info view now showing properly (was missing the size of pieces)
+* Column configuration of the Torrents view should be customizable again (which columns were supposed to be shown/hidden didn't get saved properly, might have affect other settings as well).
 
 
 ## Code changes
