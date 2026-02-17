@@ -20,7 +20,7 @@ The translation might not line up with qBittorrent itself as I'm unsure how much
 * Pieces in torrent info view now showing properly (was missing the size of pieces)
 * Column configuration of the Torrents view should be customizable again (which columns were supposed to be shown/hidden didn't get saved properly, might have affected other settings as well).
 
-## Code changes
+## Code changes (only of interest to developers)
 * Pretty much all .AXAML files have been updated to use the multi language support
   * As did some ViewModels
 * TorrentInfoViewModel now correctly uses the 'forced' Prefix [F] for all options
