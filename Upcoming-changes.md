@@ -4,29 +4,35 @@ Features listed here are likely to be (possibly partially) finished in the most 
 
 --
 
-The last two updates were minor updates addressing open tickets, this is a bigger one introducing a new feature - multi-language support! 
-As an added bonus, syntax highlighting for regular expressions has been restored.
-The translation might not line up with qBittorrent itself as I'm unsure how much I'm allowed to copy it due to licensing (GPLv3 for qb, MIT for QBC) so the translation to Dutch was done by myself.
+Version numbering changed. Up to now it was: 
+```
+v+year.month.day.hour.minute
+(e.g. 26.02.27.16.45)
+``` 
+However now that I've 'properly' implemented version numbering the format is restricted in what is possible and the hour and minute sections have been merged: 
+```
+v+year.month.day.hourminute
+(e.g. 26.02.27.1645)
+``` 
 
 ## New
-* Main menu option to select the preferred language
+* **Auto update check**
+<br/>Upon starting and then once a hour qBittorrent Companion will attempt to connect to GitHub and see if a new version has been released. If there is a new version QBC will let you pick from several options on how to proceed:
+  * *Never update* - Update checking gets disabled
+  * *Not interested* - No further notifications will be sent regarding this specific update
+  * *Remind me next restart* - No further notifications will be sent until QBC is restarted
+  * *View details* - Shows the patch notes and a button to open the GitHub release page
+  * *Update* - Downloads and installs the update (restarts QBC)
 
 ## Tweaks
-* Some typos have been fixed, in some places the grammar has been improved
+* Proper version numbering (it now shows up in process details etc)
 
 ## Bugs squashed
-* Issue #7 resolved "Open destination directory stopped functioning"
-* Syntax highlighting functionality has been restored
-* Pieces in torrent info view now showing properly (was missing the size of pieces)
-* Column configuration of the Torrents view should be customizable again (which columns were supposed to be shown/hidden didn't get saved properly, might have affected other settings as well).
+* Filter dropdown labels fixed (only visible when the sidebar is hidden), these were showing translation strings rather than the actual translations since the previous update.
 
 ## Code changes (only of interest to developers)
-* Pretty much all .AXAML files have been updated to use the multi language support
-  * As did some ViewModels
-* TorrentInfoViewModel now correctly uses the 'forced' Prefix [F] for all options
-* Simplified MainWindow graph overlay layout and allowed it to better scale with "Save" button text
-* Where previously text was inserted into the XML element itself the attribute is now used instead (Needed change for translation support)
-* TorrentsViewModel command assignment now done directly instead of in the class constructor (easier to read/maintain)
+* 
+
 
 ## What's next
 TBD - Might look into adding an auto updating feature.
