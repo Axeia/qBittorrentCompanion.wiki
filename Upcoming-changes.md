@@ -18,14 +18,16 @@ v+year.month.day.hourminute
 ## New
 * **Auto update check**
 <br/>Upon starting and then once a hour qBittorrent Companion will attempt to connect to GitHub and see if a new version has been released. If there is a new version QBC will let you pick from several options on how to proceed:
-  * *Never update* - Update checking gets disabled
-  * *Not interested* - No further notifications will be sent regarding this specific update
-  * *Remind me next restart* - No further notifications will be sent until QBC is restarted
-  * *View details* - Shows the patch notes and a button to open the GitHub release page
-  * *Update* - Downloads and installs the update (restarts QBC)
+  * *Install*
+  * *Open GitHub page* - Opens the page of the latest release
+  * *Ignore for this session*
+  * *Ignore permanently*
+  * *Never check for updates*
 
 ## Tweaks
 * Proper version numbering (it now shows up in process details etc)
+* Various little translation improvements 
+* Notifications are now translated
 
 ## Bugs squashed
 * Filter dropdown labels fixed (only visible when the sidebar is hidden), these were showing translation strings rather than the actual translations since the previous update.
@@ -35,4 +37,4 @@ v+year.month.day.hourminute
 
 
 ## What's next
-TBD - Might look into adding an auto updating feature.
+TBD
