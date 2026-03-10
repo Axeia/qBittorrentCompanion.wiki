@@ -8,15 +8,7 @@ The 'about' window got revamped and scales properly/looks better.
 Big changes under the hood to resolve a lot of warnings in the development environment.
 
 ## New
-* Installer (.exe) for Windows users
-* **Auto update check**
-<br/>Upon starting and then once a hour qBittorrent Companion will attempt to connect to GitHub and see if a new version has been released. If there is a new version QBC will let you pick from several options on how to proceed:
-  * *Install*
-  * *No update checks during this session*
-  * *Open GitHub page in browser*
-  * *Ignore permanently* - Ignores this particular version forever
-  * *Never check for updates*
-* **.tar.gz build for Linux users** .tar.gz should preserve the executable flag and have QBC ready to use out of the box
+
 
 ## Tweaks
 * Improved hyperlink vertical alignment
