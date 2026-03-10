@@ -3,14 +3,9 @@ This page is used as a staging ground for future patch notes accompanying the ne
 Features listed here are likely to be (possibly partially) finished in the most recent code base but aren't in any release yet. 
 
 --
-# Now with a proper installer (and version numbering change)
-Version numbering changed. Up to now it was: 
-```
-v+year.month.day.hour.minute
-(e.g. 26.02.27.16.45)
-``` 
-However now that I've 'properly' implemented version numbering and use Velopack for creating a Windows installer/updater it is much simpler to go with a v`major.minor.patch` type of format like `v0.0.1` which is what this release will be. Velopack also handles the updating if you use the installer. 
-If you stick to the old way and just download the zip you should be alert of updates and even be able to upgrade easily from within the app.
+Version numbering simplified, got rid of the -alpha postfix.
+The 'about' window got revamped and scales properly/looks better.
+Big changes under the hood to resolve a lot of warnings in the development environment.
 
 ## New
 * Installer (.exe) for Windows users
@@ -24,14 +19,19 @@ If you stick to the old way and just download the zip you should be alert of upd
 * **.tar.gz build for Linux users** .tar.gz should preserve the executable flag and have QBC ready to use out of the box
 
 ## Tweaks
-* Proper version numbering (it now shows up in process details etc and integrates better with other tools)
-* Various little translation improvements 
+* Improved hyperlink vertical alignment
+* 
 
 ## Bugs squashed
-* Filter dropdown labels fixed (only visible when the sidebar is hidden), these were showing translation strings rather than the actual translations since the previous update.
+* Vertical alignment of hyperlinks fixed
+* About window vertical sizing fixed
 
 ## Code changes (only of interest to developers)
-* Builds are now created through a script (`release.ps1`) that creates the builds for both supported platforms and creates all the files to be uploaded to GitHub. This includes the files needed for Velopack to function.
+* Made some changes in preparation for Avalonia 12.0.0 (mostly Checked/Unchecked events replaced with IsCheckedChanged)
+* qBittorrentCompanion.Browser removed - Causing issues every now and then. Considered using it for a 'preview' someday but for now it's more trouble than it's worth.
+* Although technically not directly part of this project `RaiseChangeGenerator` got overhauled. It should no longer results in generating any files with warnings.
+  * Some other small warnings got resolved as well, 
 
 ## What's next
-Look into winget support and perhaps Linux repositories (openSUSE build service?).
+Avalonia 12.0.0 is on preview 2 and I attempted to test it but AvaloniaEdit however is not ready for it yet (which is used for regex highlighting and the JSON logs).
+I plan on looking into winget support and perhaps get QBC added to Linux repositories (openSUSE build service?).
