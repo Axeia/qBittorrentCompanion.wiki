@@ -3,6 +3,7 @@ This page is used as a staging ground for future patch notes accompanying the ne
 Features listed here are likely to be (possibly partially) finished in the most recent code base but aren't in any release yet. 
 
 --
+
 Version numbering simplified, got rid of the -alpha postfix.
 The 'about' window got revamped and scales properly/looks better.
 Big changes under the hood to resolve a lot of warnings in the development environment.
@@ -15,8 +16,8 @@ Big changes under the hood to resolve a lot of warnings in the development envir
 * 
 
 ## Bugs squashed
-* Vertical alignment of hyperlinks fixed
-* About window vertical sizing fixed
+* About window now properly scales to fit content 
+* Fixed local search not working if a search plugin had a name not matching its file name (like the Nyaa.si search plugin and its nyaasi.py file)
 
 ## Code changes (only of interest to developers)
 * Made some changes in preparation for Avalonia 12.0.0 (mostly Checked/Unchecked events replaced with IsCheckedChanged)
