@@ -4,12 +4,12 @@ Features listed here are likely to be (possibly partially) finished in the most 
 
 --
 
-Version numbering simplified, got rid of the -alpha postfix.
-The 'about' window got revamped and scales properly/looks better.
-Big changes under the hood to resolve a lot of warnings in the development environment.
+The version numbering got simplified for matching reasons, got rid of the -alpha postfix. The 'about' window got revamped should no longer have parts of it hidden, there were also a lot of big changes under the hood just to keep the code base [c]lean but they shouldn't affect any functionality.
+
+I noticed qBittorrent itself allows hiding of the Search and RSS tabs and added the same thing to QBC.
 
 ## New
-
+* Option to hide tabs other than 'Transfers'
 
 ## Tweaks
 * Improved hyperlink vertical alignment
@@ -19,6 +19,8 @@ Big changes under the hood to resolve a lot of warnings in the development envir
 * About window now properly scales to fit content 
 * Fixed local search not working if a search plugin had a name not matching its file name (like the Nyaa.si search plugin and its nyaasi.py file)
 * Added missing translation support to large sections of 'Monitor directories' 
+  * Restyled certain sections to avoid issues when longer texts are displayed
+* Fixed display of ampersands (&)
 
 ## Code changes (only of interest to developers)
 * Made some changes in preparation for Avalonia 12.0.0 (mostly Checked/Unchecked events replaced with IsCheckedChanged)
