@@ -29,7 +29,7 @@ It was basically between C#+Avalonia or Python+Qt</dd>
 <dt>Why are RSS rule plugins written in C# but search plugins in python?</dt>
 <dd>The Search plugins reuse qBittorrent's own plugins and system (Python must've been chosen for ease of use and its ability to integrate with other languages easily).
 Resource usage is of less concern due to infrequent use that is limited to the Search tab</dd>
-<dd>RSS rule plugins in QBC are written in C#, mainly for efficiency (avoiding overhead) and simplicity - they run frequently (whenever a torrent is selected and in some other cases).</dd> 
+<dd>I got to make a clean start here not trying to integrate an already existing system. Since QBC is written in C# the most efficient and straight forward way to add plugins would be to use C# as well so that's what ended up happening. It should also come at much lower overhead compared to python and since the code for rules is run far more frequently that's a nice bonus.</dd> 
 
 <dt>Dual licensing</dt>
 <dd>The nova3 folder is used by qBittorrent Companion but its contents is straight from the qBittorrent project itself.
@@ -38,11 +38,15 @@ I would have preferred to avoid mixed licensing but qBittorrent is released unde
 
 <dt>Was AI used to write this app?</dt>
 <dd>There's some code generation done using mostly Claude (it seems to have a much better understanding of Avalonia compared to other options). Mostly the linegraph and roselyn code - although the bulk of it is from my own effort.</dd>
-<dd>Co-pilot, ChatGPT and Gemini were mostly used for answering questions and in pair programming context with the AI taking on almost exclusively the observer role(on request)</dd>
+<dd>Co-pilot, ChatGPT and Gemini were mostly used for answering questions and in a pair programming context with the AI taking on almost exclusively the observer role (on request)</dd>
 
 <dt>Why does the line graph not resemble the one in qBittorrent itself?</dt>
 <dd>It's fairly basic in comparison to qBittorrents in functionality, I did not realize qBittorrent had one at all when I wrote it (I thought I had a unique idea). I almost exclusively used the WebUI for years which lacks the feature and had me overlook it</dd>
 <dd>It's a completely custom somewhat hastily written component and thus isn't that feature rich. I initially did try scottplot but didn't like the result and the amount of configuration code it took. I might still change it to a proper charting library, <a href="https://github.com/beto-rodriguez/LiveCharts2">LiveCharts2</a> seems promising</dd>
+
+<dt>Why do certain terms differ in the translations from qBittorrent itself?</dt>
+<dd>I think straight up copy/pasting qBittorrents translations would cause licensing issues, just reading them myself and re-using where applicable could be argued as reverse engineering to some degree but still I'd rather avoid any situation where licensing could become an issue so I did the translation independently myself. Since QBC adds its own feature set on top of qBittorrent anyhow and sometimes just simply differs in the presentation of things at least some translating myself was impossible in the first place, doing all of it isn't a huge amount of extra work.</dd>
 </dl>
+
 
 *Hopefully that clears some things up. If you're puzzled by something else it might be because this is my first attempt at a real desktop application - so I wouldn't be surprised if I made some questionable decisions*
