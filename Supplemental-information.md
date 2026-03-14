@@ -48,18 +48,14 @@ I would have preferred to avoid mixed licensing but qBittorrent is released unde
 <dd>I think straight up copy/pasting qBittorrents translations would cause licensing issues, just reading them myself and re-using where applicable could be argued as reverse engineering to some degree but still I'd rather avoid any situation where licensing could become an issue so I did the translation independently myself. Since QBC adds its own feature set on top of qBittorrent anyhow and sometimes just simply differs in the presentation of things at least some translating myself was impossible in the first place, doing all of it isn't a huge amount of extra work.</dd>
 
 <dt>Why not use Velopacks stand alone option?</dt>
-<dd>Although quite possible, my build script (release.ps1) strips it out for basically these reasons:
-<ul>
-<li>I'd like to keep the stand alone version as similar to the versions up till now (as those are standalone) - velopacks standalone build would function the same but might change the file layout</li>
-<li>Velopack doesn't handle Linux, so I'd still have to do that myself. If I already have to create an updater for Linux then doing the same for windows is minimal effort (basically just need a bash script instead of a powershell script and make sure I call the right one on the right platform)</li>
-<li>Although I could do both (have a 'classic' standalone and Velopacks) that might confuse users and make file uploads take longer as there's another file to upload</li>
-</ul>
-</dd>
+<dd>I'd like to keep the stand alone version as similar to the versions up till now (as those are standalone) - velopacks standalone build would function the same but might change the file layout</dd>
+<dd>Velopack doesn't handle Linux, so I'd still have to do that myself. If I already have to create an updater for Linux then doing the same for windows is minimal effort (basically just need a bash script instead of a powershell script and make sure I call the right one on the right platform)</dd>
+<dd>Although I could do both (have a 'classic' standalone and Velopacks) that might confuse users and make file uploads take longer as there's another file to upload</dd>
 
 <dt>Why no Microsoft Store support</dt>
 <dd>Money - a small one time fee ($19) is required (which I'd rather spend on a meal)</dd>
 <dd>The Microsoft Store supposedly isn't very fond of applications with updaters in them and wants to take care of that, that would mean having to make yet another build</dd>
-<dd>Support for [winget](https://github.com/microsoft/winget-pkgs/) already takes care of my main reason I considered MS store support in the first place - centralized update support</dd>
+<dd>Support for <a href="https://github.com/microsoft/winget-pkgs/">winget</a> already takes care of my main reason I considered MS store support in the first place - centralized update support</dd>
 </dl>
 
 *Hopefully that clears some things up. If you're puzzled by something else it might be because this is my first attempt at a real desktop application - so I wouldn't be surprised if I made some questionable decisions*
