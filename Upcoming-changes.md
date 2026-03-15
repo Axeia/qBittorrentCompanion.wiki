@@ -8,7 +8,7 @@ This version updates some things under the hood and adds some options aimed at p
 
 ## New
 * Flatpack support - For the Linux users, an easy way to install QBC (it should show up in flathub sooner or later as well).
-* Winget support - For the Windows users (easy updates through winget)
+* Winget support - For the Windows users (easy updates through winget), or at least as soon its [gets approved](https://github.com/microsoft/winget-pkgs/pull/348198#issuecomment-4051662017)
 
 ## Tweaks
 * Statusbar tooltips added where they were missing 
@@ -20,6 +20,7 @@ This version updates some things under the hood and adds some options aimed at p
 ## Bugs squashed
 * When removing a torrent the "added torrent" notification is no longer triggered
 * Due to limitations (or my limited knowledge, either is possible) I can't get QBCs icon customization to update the system icon (such as the one used for the .exe itself and what shows up in the start menu/explorer). I can however update it once to match the default icon which is what this update will do.
+* Linux distro's that provide arguments wrapped in single quotes should no longer fail to add files/links (trusting Gemini here that it's a possible issue), haven't run into it nor has anyone reported it yet.
 
 ## Code changes (only of interest to developers)
 * *Release script (`release.ps1`)* 
