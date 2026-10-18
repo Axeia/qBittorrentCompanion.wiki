@@ -4,29 +4,33 @@ Features listed here are likely to be (possibly partially) finished in the most 
 
 --
 
-This version updates some things under the hood and adds some options aimed at platform specific support (something for both Windows and Linux users, although different things). Translation support has once again improved and the statusbar now has tooltips for everything on it.
+It's been a while, but here we go - another version. 
+And since it's a been a while there was quite a few updates to underlying packages which lead to further code changes.
+Open issues have been fixed, visuals have been tweaked a little bit, flatpak support still isn't quite there. Turned out to be harder than I thought to automate it and at this point I've forgotten which steps are involved so I'll have to read up again.
 
 ## New
-* Flatpack support - For the Linux users, an easy way to install QBC (it should show up in flathub sooner or later as well).
-* Winget support - For the Windows users (easy updates through winget), or at least as soon its [gets approved](https://github.com/microsoft/winget-pkgs/pull/348198#issuecomment-4051662017)
+* Taskbar icon can display up/down arrows when there's up/downloads in progress (can be enabled/disabled in the options)
+* Clicking In App notifications for added/completed torrents (if enabled) will now focus the associated torrent
 
 ## Tweaks
-* Statusbar tooltips added where they were missing 
-* Statusbar tooltips translation support added
-* Various translation improvements
-* Added some minor spacing to the seeds and peer columns under the `Transfers` tab
-* Default icon color scheme updated
+* Increased quality of window icons
+* Minimize/Maximize/Close buttons no longer rely on the OS (should make it more consistent across Linux/Windows, but basically I have to do it this way due to changes in the latest Avalonia releases)
+* Shrunk font size for torrent listings
+* Added translations for notifications
+
 
 ## Bugs squashed
-* When removing a torrent the "added torrent" notification is no longer triggered
-* Due to limitations (or my limited knowledge, either is possible) I can't get QBCs icon customization to update the system icon (such as the one used for the .exe itself and what shows up in the start menu/explorer). I can however update it once to match the default icon which is what this update will do.
-* Linux distro's that provide arguments wrapped in single quotes should no longer fail to add files/links (trusting Gemini here that it's a possible issue), haven't run into it nor has anyone reported it yet.
+* Fixed display text showing translation string rather than the translation itself in various places
+* Fixed #9 - Torrent context menu no longer double (or even more) lists categories
+* Fixed #10 - App now minimizes properly
 
 ## Code changes (only of interest to developers)
-* *Release script (`release.ps1`)* 
-<br/> Added section to build flatpack (allows Linux users to easily install QBC, it should even appear in the flatpack store (for us Linux mint users)
-<br/> Added wingetcreate section (allows easy updating through winget on windows)
-* Removed redundant qbc-logo.ico file (qBittorrentCompanion.Desktop.csproj now references the main qBitorrentCompanions icon)
+* Updated to Avalonia v12
+  * v12 broke windows with a custom title bar (all windows in this case), reimplemented how it's handled.
+    * Added a new WindowControls control which is the typical minimize/maximize/close buttons, the native ones no longer suffice (probably better for cross platform maintainability anyway)
+  * The Notification library is no longer compatible - switched to Avalonia native functionality
+  * Replaced all (now) deprecated uses of Watermark on TextBox with PlaceHolderText
+
 
 ## What's next
-To be determined
+Flatpak support
