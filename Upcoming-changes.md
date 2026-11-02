@@ -7,15 +7,16 @@ Features listed here are likely to be (possibly partially) finished in the most 
 A mostly 'polish' release making some things a bit prettier and tidying up the code behind it.
 
 ## New
-* 
+* Added hotkey to focus filter field (<kbd>ctrl+f</kbd>)
 
 ## Tweaks
 * Improved formatting of some columns under the transfers tab
-* Some grammar/spelling (closes #11)
-
+* Some grammar/spelling improvements (amongst others, closes #11)
+* When no RSS feeds have been added yet the RSS rules tab will now state so (it was rather confusing having an empty space after 'Selected Feeds')
+* 'Assign category' under RSS rules now gets translated properly (and fixed the icon getting cut off)
 
 ## Bugs squashed
-* Translations
+* Moved some of the formatting out of TorrentsViewModel and into a converter/the view.
 
 ## Code changes (only of interest to developers)
 
