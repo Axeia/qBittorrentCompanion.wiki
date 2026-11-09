@@ -8,18 +8,24 @@ A mostly 'polish' release making some things a bit prettier and tidying up the c
 
 ## New
 * Added hotkey to focus filter field (<kbd>ctrl+f</kbd>)
+* Drag/Drop now supports URLs (`magnet:` or `http[s]://`) in addition to **.torrent** files
 
 ## Tweaks
 * Improved formatting of some columns under the transfers tab
 * Some grammar/spelling improvements (amongst others, closes #11)
 * When no RSS feeds have been added yet the RSS rules tab will now state so (it was rather confusing having an empty space after 'Selected Feeds')
 * 'Assign category' under RSS rules now gets translated properly (and fixed the icon getting cut off)
+* Adding RSS feed streamlined a bit
+* Dragging .torrent files to the App no longer needs the transfers tab focussed for it to work
+* If the WebUI isn't available on the provided data it should now fail faster
+* Hitting enter whilst the login window is open will now attempt to login (an additional option, you're no longer forced to use login button itself)
+
 
 ## Bugs squashed
 * Moved some of the formatting out of TorrentsViewModel and into a converter/the view.
 
 ## Code changes (only of interest to developers)
-
+* Drag/Drop got moved to MainWindow as it stopped working from TorrentsView for reasons unknown.
 
 ## What's next
 Flatpak support
