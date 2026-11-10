@@ -9,6 +9,7 @@ A mostly 'polish' release making some things a bit prettier and tidying up the c
 ## New
 * Added hotkey to focus filter field (<kbd>ctrl+f</kbd>)
 * Drag/Drop now supports URLs (`magnet:` or `http[s]://`) in addition to **.torrent** files
+* [todo] Add support for opening magnet links directly (and a button to easily associate them with the app)
 
 ## Tweaks
 * Improved formatting of some columns under the transfers tab
@@ -19,7 +20,8 @@ A mostly 'polish' release making some things a bit prettier and tidying up the c
 * Dragging .torrent files to the App no longer needs the transfers tab focussed for it to work
 * If the WebUI isn't available on the provided data it should now fail faster
 * Hitting enter whilst the login window is open will now attempt to login (an additional option, you're no longer forced to use login button itself)
-
+* Added a splash of color to the icons in context menus
+* Spacing improved in certain areas
 
 ## Bugs squashed
 * Moved some of the formatting out of TorrentsViewModel and into a converter/the view.
