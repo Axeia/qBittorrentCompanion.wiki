@@ -9,7 +9,7 @@ A mostly 'polish' release making some things a bit prettier and tidying up the c
 ## New
 * Added hotkey to focus filter field (<kbd>ctrl+f</kbd>)
 * Drag/Drop now supports URLs (`magnet:` or `http[s]://`) in addition to **.torrent** files
-* [todo] Add support for opening magnet links directly (and a button to easily associate them with the app)
+* 'set as default' option for magnet: links/.torrent files in general settings
 
 ## Tweaks
 * Improved formatting of some columns under the transfers tab
@@ -25,9 +25,10 @@ A mostly 'polish' release making some things a bit prettier and tidying up the c
 
 ## Bugs squashed
 * Moved some of the formatting out of TorrentsViewModel and into a converter/the view.
+* Conformation/options window title now gets translated
 
 ## Code changes (only of interest to developers)
-* Drag/Drop got moved to MainWindow as it stopped working from TorrentsView for reasons unknown.
+* Drag/Drop got moved to MainWindow as it stopped working from TorrentsView for unknown reasons.
 
 ## What's next
 Flatpak support
